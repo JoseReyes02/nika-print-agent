@@ -1,0 +1,30 @@
+<service>
+	<id>nikaposagenteimpresion.exe</id>
+	<name>NikaPOS-AgenteImpresion</name>
+	<description>Agente local de impresión de Nika POS (puerto 4001)</description>
+	<executable>D:\josee\programas\node.exe</executable>
+	<argument>D:\josee\Desktop\NikaPrintAgent\node_modules\node-windows\lib\wrapper.js</argument>
+	<argument>--file</argument>
+	<argument>D:\josee\Desktop\NikaPrintAgent\server.js</argument>
+	<argument>--scriptoptions=</argument>
+	<argument>--log</argument>
+	<argument>NikaPOS-AgenteImpresion wrapper</argument>
+	<argument>--grow</argument>
+	<argument>0.5</argument>
+	<argument>--wait</argument>
+	<argument>2</argument>
+	<argument>--maxrestarts</argument>
+	<argument>10</argument>
+	<argument>--abortonerror</argument>
+	<argument>n</argument>
+	<argument>--stopparentfirst</argument>
+	<argument>undefined</argument>
+	<logmode>rotate</logmode>
+	<stoptimeout>30sec</stoptimeout>
+	<serviceaccount>
+		<domain>DESKTOP-V0KHOVE</domain>
+		<user>LocalSystem</user>
+		<password></password>
+	</serviceaccount>
+	<workingdirectory>D:\josee\Desktop\NikaPrintAgent</workingdirectory>
+</service>

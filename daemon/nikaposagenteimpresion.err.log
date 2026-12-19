@@ -1,0 +1,23 @@
+Error listando impresoras: Error: Command failed: powershell.exe -NoProfile -Command Get-Printer | Select-Object -ExpandProperty Name
+
+    at D:\josee\Desktop\NikaPrintAgent\utils\impresora.js:55:31
+    at ChildProcess.exithandler (node:child_process:424:5)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at Socket.<anonymous> (node:internal/child_process:481:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:350:12)
+Error listando impresoras: Error: Command failed: powershell.exe -NoProfile -Command Get-Printer | Select-Object -ExpandProperty Name
+
+    at D:\josee\Desktop\NikaPrintAgent\utils\impresora.js:55:31
+    at ChildProcess.exithandler (node:child_process:424:5)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+Error imprimiendo recibo de ingreso: Error: Command failed: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\josee\Desktop\NikaPrintAgent\scripts\send-raw-printer.ps1 -PrinterName SEC842519577C42 -FilePath C:\Windows\TEMP\recibo_1795561331215.bin
+
+    at D:\josee\Desktop\NikaPrintAgent\utils\impresora.js:37:31
+    at ChildProcess.exithandler (node:child_process:424:5)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)

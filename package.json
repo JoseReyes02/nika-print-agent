@@ -1,0 +1,63 @@
+{
+  "name": "nikaprintagent",
+  "version": "1.0.11",
+  "description": "Nika Print Agent - Agente local de impresión para Nika POS",
+  "productName": "Nika Print Agent",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "nika",
+    "nika-pos",
+    "print-agent",
+    "electron",
+    "printer"
+  ],
+  "author": "Jose E. Reyes",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jimp": "^0.22.12",
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "electron": "^44.1.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.nikapos.printagent",
+    "productName": "Nika Print Agent",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!out/**",
+      "!node_modules/.cache/**"
+    ],
+    "asarUnpack": [
+      "scripts/**/*"
+    ],
+    "publish": null,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nika Print Agent",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}
