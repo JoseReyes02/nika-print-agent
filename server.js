@@ -1,4 +1,6 @@
 const express = require('express');
+let actualizaciones = null;
+try { actualizaciones = require('./autoUpdater'); } catch (e) { /* corriendo sin Electron */ }
 const cors = require('cors');
 const { imprimirRaw, listarImpresoras } = require('./utils/impresora');
 const { construirTicketESCPOS, construirReciboIngresoESCPOS, construirPrecuentaESCPOS, construirOrdenESCPOS, sinAcentos, fechaHora } = require('./utils/ticket-builder');
@@ -31,7 +33,22 @@ app.use(express.json({ limit: '2mb' }));
 
 // Healthcheck simple para que el frontend detecte si el agente está corriendo
 app.get('/estado', (req, res) => {
-    res.json({ ok: true, version: '1.2.0' });
+    res.json({ ok: true, version: require('./package.json').version });
+});
+
+app.get('/actualizacion/estado', (req, res) => {
+    if (!actualizaciones) return res.json({ ok: false, mensaje: 'No disponible' });
+    res.json({ ok: true, ...actualizaciones.obtenerEstado() });
+});
+
+app.post('/actualizacion/buscar', (req, res) => {
+    if (!actualizaciones) return res.status(501).json({ ok: false, mensaje: 'No disponible' });
+    res.json(actualizaciones.buscarDesdeWeb());
+});
+
+app.post('/actualizacion/instalar', (req, res) => {
+    if (!actualizaciones) return res.status(501).json({ ok: false, mensaje: 'No disponible' });
+    res.json(actualizaciones.instalarDesdeWeb());
 });
 
 app.get('/impresoras', async (req, res) => {

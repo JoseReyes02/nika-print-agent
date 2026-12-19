@@ -7,6 +7,7 @@ const {
 } = require('electron');
 
 const path = require('path');
+const { configurarActualizaciones } = require('./autoUpdater');
 
 // ========================================
 // INSTANCIA ÚNICA
@@ -25,7 +26,8 @@ if (!gotTheLock) {
     // ========================================
 
     let tray = null;
-    let servidor = null;   // referencia al servidor Express (server.js debe exportarlo)
+    let servidor = null;       // referencia al servidor Express (server.js debe exportarlo)
+    let actualizador = null;   // controla la búsqueda de actualizaciones
 
     app.on('second-instance', () => {
 
@@ -92,13 +94,18 @@ if (!gotTheLock) {
         tray = new Tray(icon);
 
         tray.setToolTip(
-            'Nika Print Agent'
+            'Nika Print Agent v' + app.getVersion()
         );
 
         const menu = Menu.buildFromTemplate([
 
             {
                 label: 'Nika Print Agent',
+                enabled: false
+            },
+
+            {
+                label: 'Versión ' + app.getVersion(),
                 enabled: false
             },
 
@@ -120,10 +127,21 @@ if (!gotTheLock) {
                         message: 'Agente de impresión activo',
 
                         detail:
-                            'Servidor local: http://localhost:4001\n\n' +
+                            'Servidor local: http://localhost:4001\n' +
+                            'Versión: ' + app.getVersion() + '\n\n' +
                             'Estado: Ejecutándose'
 
                     });
+
+                }
+            },
+
+            {
+                label: 'Buscar actualizaciones',
+
+                click: () => {
+
+                    if (actualizador) actualizador.buscarAhora();
 
                 }
             },
@@ -166,6 +184,9 @@ if (!gotTheLock) {
 
         // Luego creamos el icono de bandeja
         crearTray();
+
+        // Actualizaciones automáticas desde GitHub Releases
+        actualizador = configurarActualizaciones();
 
         console.log(
             '✓ Nika Print Agent listo'

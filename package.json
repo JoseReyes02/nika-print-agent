@@ -6,7 +6,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "build": "electron-builder",
+    "release": "electron-builder --publish always"
   },
   "keywords": [
     "nika",
@@ -19,6 +20,7 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
+    "electron-updater": "^6.8.11",
     "express": "^5.2.1",
     "jimp": "^0.22.12",
     "node-windows": "^1.0.0-beta.8"
@@ -42,7 +44,14 @@
     "asarUnpack": [
       "scripts/**/*"
     ],
-    "publish": null,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JoseReyes02",
+        "repo": "nika-print-agent",
+        "releaseType": "release"
+      }
+    ],
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico"
