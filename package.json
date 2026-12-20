@@ -1,6 +1,6 @@
 {
   "name": "nikaprintagent",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Nika Print Agent - Agente local de impresión para Nika POS",
   "productName": "Nika Print Agent",
   "main": "main.js",

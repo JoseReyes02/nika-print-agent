@@ -21,3 +21,18 @@ Error imprimiendo recibo de ingreso: Error: Command failed: powershell.exe -NoPr
     at ChildProcess.emit (node:events:509:28)
     at maybeClose (node:internal/child_process:1124:16)
     at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+No se pudo preparar el logo: Tiempo agotado bajando el logo
+Error imprimiendo factura: Error: Command failed: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\josee\Desktop\NikaPrintAgent\scripts\send-raw-printer.ps1 -PrinterName SEC842519577C42 -FilePath C:\Windows\TEMP\recibo_1797658843769.bin
+
+    at D:\josee\Desktop\NikaPrintAgent\utils\impresora.js:37:31
+    at ChildProcess.exithandler (node:child_process:424:5)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+Error imprimiendo factura: Error: Command failed: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\josee\Desktop\NikaPrintAgent\scripts\send-raw-printer.ps1 -PrinterName SEC842519577C42 -FilePath C:\Windows\TEMP\recibo_1797658902418.bin
+
+    at D:\josee\Desktop\NikaPrintAgent\utils\impresora.js:37:31
+    at ChildProcess.exithandler (node:child_process:424:5)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)

@@ -189,17 +189,13 @@ function construirTicketESCPOS({ recibo, negocio, cliente, usuario, logo }) {
     if (esNotaCredito) {
         // nada: no hubo cobro
     } else if (recibo.condicion === 'Contado') {
-        // Efectivo recibido: negrita y doble alto (el ancho queda normal)
-        out += BOLD_ON + ALTO_2X;
+        // Efectivo recibido: tamaño normal, sin negrita
         out += filaDosColumnas('Efectivo recibido:', 'RD$ ' + formatNumber(recibo.efectivoRecibido || 0));
-        out += NORMAL + BOLD_OFF;
 
-        // DEVUELTA: doble tamaño y entre dos líneas, para que se lea de un vistazo
-        out += lineaDoble('-');
-        out += BOLD_ON + DOBLE_ALTO;
-        out += filaDosColumnas('DEVUELTA:', 'RD$ ' + formatNumber(recibo.devuelta || 0), Math.floor(ANCHO / 2));
-        out += NORMAL + BOLD_OFF;
-        out += lineaDoble('-');
+        // DEVUELTA: tamaño normal y solo en negrita (el TOTAL sigue siendo lo más grande del ticket)
+        out += BOLD_ON;
+        out += filaDosColumnas('DEVUELTA:', 'RD$ ' + formatNumber(recibo.devuelta || 0));
+        out += BOLD_OFF;
 
         out += filaDosColumnas('Metodo de pago:', sinAcentos(recibo.metodoPago || '-'));
     } else if (recibo.condicion === 'Credito') {
